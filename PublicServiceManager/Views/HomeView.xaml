@@ -1,0 +1,27 @@
+﻿<UserControl x:Class="PublicServiceManager.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+
+    <Grid Background="#F4F6F9">
+
+        <StackPanel Margin="30">
+
+            <TextBlock Text="🏠 الصفحة الرئيسية"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="مرحبًا بك في برنامج إدارة خطابات خدمة الجمهور"
+                       Margin="0,20,0,10"
+                       FontSize="20"/>
+
+            <TextBlock Text="اختر إحدى الوظائف من القائمة الموجودة على اليسار."
+                       FontSize="16"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

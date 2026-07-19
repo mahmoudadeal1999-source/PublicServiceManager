@@ -1,0 +1,106 @@
+﻿<UserControl x:Class="PublicServiceManager.Views.Users.UsersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F4F6F9">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- العنوان -->
+        <TextBlock Text="إدارة المستخدمين"
+                   FontSize="28"
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <!-- شريط الأدوات -->
+        <DockPanel Grid.Row="1"
+                   Margin="0,0,0,15">
+
+            <Button x:Name="btnAddUser"
+                    Content="➕ مستخدم جديد"
+                    Width="140"
+                    Height="38"
+                    Margin="0,0,10,0"
+                    DockPanel.Dock="Left"
+                    Click="btnAddUser_Click"/>
+
+            <Button x:Name="btnEditUser"
+                    Content="✏️ تعديل"
+                    Width="100"
+                    Height="38"
+                    Margin="0,0,10,0"
+                    DockPanel.Dock="Left"
+                    Click="btnEditUser_Click"/>
+
+            <Button x:Name="btnDeleteUser"
+                    Content="🗑 حذف"
+                    Width="100"
+                    Height="38"
+                    Margin="0,0,20,0"
+                    DockPanel.Dock="Left"
+                    Click="btnDeleteUser_Click"/>
+
+            <TextBox x:Name="txtSearch"
+                     Width="250"
+                     Height="35"
+                     HorizontalAlignment="Right"
+                     VerticalAlignment="Center"
+                     TextChanged="txtSearch_TextChanged"/>
+
+        </DockPanel>
+
+        <!-- جدول المستخدمين -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="10"
+                Padding="10">
+
+            <DataGrid x:Name="dgUsers"
+                      ItemsSource="{Binding Users}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="ID"
+                                        Binding="{Binding Id}"
+                                        Width="70"/>
+
+                    <DataGridTextColumn Header="اسم المستخدم"
+                                        Binding="{Binding UserName}"
+                                        Width="180"/>
+
+                    <DataGridTextColumn Header="الاسم الكامل"
+                                        Binding="{Binding FullName}"
+                                        Width="250"/>
+
+                    <DataGridTextColumn Header="الدور"
+                                        Binding="{Binding Role.Name}"
+                                        Width="150"/>
+
+                    <DataGridCheckBoxColumn Header="نشط"
+                                            Binding="{Binding IsActive}"
+                                            Width="80"/>
+
+                    <DataGridTextColumn Header="آخر تسجيل دخول"
+                                        Binding="{Binding LastLoginAt,
+                                                  StringFormat={}{0:yyyy-MM-dd HH:mm}}"
+                                        Width="180"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+
+</UserControl>
